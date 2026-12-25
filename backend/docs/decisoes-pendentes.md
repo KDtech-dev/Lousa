@@ -20,9 +20,15 @@
 - Limite de login: cinco tentativas por minuto por e-mail/IP.
 - Contas que já existirem ao aplicar a migration recebem `student`; uma pessoa autorizada precisa verificar e promover professores por operação administrativa controlada antes do uso real.
 
-## Bloqueio de execução do ambiente
+## Versão do PHP
 
-O manifest Composer declara PHP `^8.3`, mas o lock atual seleciona Symfony 8.1.x, que requer PHP `>=8.4.1`. O runtime disponível é PHP 8.3.6. O lock não foi alterado; antes de testar, a equipe precisa escolher PHP compatível ou re-resolver as dependências para suportar PHP 8.3.
+O backend usa PHP 8.5 (`~8.5.0` no `composer.json`), a mesma versão dos testes no GitHub. O lock seleciona Symfony 8.1.x, que requer PHP `>=8.4.1`, e por isso a declaração anterior (`^8.3`) não instalava em PHP 8.3.
+
+- PHP 8.5 recebe correções até 31/12/2027 e correções de segurança até 31/12/2029. O suporte ativo do 8.4 termina em 31/12/2026.
+- PHP 8.6 ainda não é aceito por `nette/schema` e `nette/utils` nas versões do lock.
+- Manter o 8.3 exigiria trocar o Symfony 8.1 pela linha 7.4 e teria suporte de segurança só até 31/12/2027.
+
+O servidor de hospedagem também precisa oferecer PHP 8.5.
 
 ## Validar com a equipe
 
