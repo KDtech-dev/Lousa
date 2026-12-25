@@ -20,7 +20,7 @@ npm run build
 npm run preview
 ```
 
-O projeto inicia em modo API. Este repositório contém a estrutura inicial do backend Laravel, mas os contratos de autenticação e de atividades ainda não estão disponíveis. Para trabalhar localmente com persistência no próprio dispositivo, copie `.env.example` para `.env.local` e defina `VITE_LOUSA_MODE=demo`. Esse acesso não autentica contas; as alterações ficam restritas ao dispositivo. Não há conteúdo inicial no uso normal.
+O projeto inicia em modo API. Este repositório contém a estrutura inicial do backend Laravel, com login, sessão e atividades. Para usá-los, inicie o backend e copie `.env.example` para `.env.local`; abra o frontend em `http://127.0.0.1:5173`, porque o login depende de os dois servidores usarem o mesmo host. Para trabalhar localmente com persistência no próprio dispositivo, copie `.env.example` para `.env.local` e defina `VITE_LOUSA_MODE=demo`. Esse acesso não autentica contas; as alterações ficam restritas ao dispositivo. Não há conteúdo inicial no uso normal.
 
 Verificações disponíveis:
 
@@ -36,7 +36,10 @@ Para executar os testes de percurso no navegador, instale o Chromium usado pelo 
 ```bash
 npx playwright install chromium firefox webkit
 npm run test:e2e
+npm run test:integration
 ```
+
+`npm run test:integration` liga o frontend e o Laravel reais, com um banco SQLite temporário. Requer PHP 8.4.1 ou mais e `composer install` em `backend/`. Use `LOUSA_PHP_BIN` para apontar outro PHP e `LOUSA_CHROMIUM_PATH` para outro Chromium.
 
 A configuração verifica Chromium, Firefox e WebKit e inicia um servidor de teste dedicado em `http://127.0.0.1:5180`. Cada teste usa um contexto de navegador independente. Em Linux, os navegadores podem exigir bibliotecas adicionais, indicadas por `npx playwright install-deps`. WebKit verifica o motor de renderização usado pelo Safari; a validação em um dispositivo Apple continua sendo uma etapa própria. Para verificar somente os cenários públicos no Chromium:
 

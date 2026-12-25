@@ -19,9 +19,10 @@ export const isTestToolsEnabled =
 export interface TeacherDashboardData {
   teacher: Teacher;
   assessments: Assessment[];
-  applications: Application[];
-  attempts: Attempt[];
-  materials: Material[];
+  /** `null` means the server does not offer this data yet; it is not an empty list. */
+  applications: Application[] | null;
+  attempts: Attempt[] | null;
+  materials: Material[] | null;
 }
 
 export interface GenerateActivityInput {
@@ -71,6 +72,17 @@ function configuredPath(_name: string, value?: string): string {
     );
   }
   return path;
+}
+
+function activitiesPath(): string {
+  return configuredPath(
+    "VITE_LOUSA_API_ACTIVITIES_PATH",
+    env.VITE_LOUSA_API_ACTIVITIES_PATH,
+  );
+}
+
+function activityPath(id: string): string {
+  return `${activitiesPath().replace(/\/+$/, "")}/${encodeURIComponent(id)}`;
 }
 
 function resolveUrl(path: string): string {
@@ -547,25 +559,21 @@ export const teacherGateway = {
         ]);
       return { teacher, assessments, applications, attempts, materials };
     }
-    return dashboardFrom(
-      await request(
-        configuredPath(
-          "VITE_LOUSA_API_DASHBOARD_PATH",
-          env.VITE_LOUSA_API_DASHBOARD_PATH,
-        ),
-      ),
-    );
+    const dashboardPath = env.VITE_LOUSA_API_DASHBOARD_PATH?.trim();
+    if (dashboardPath) return dashboardFrom(await request(dashboardPath));
+    // Without a dashboard endpoint, use only what the server already provides.
+    const [teacher, assessments, materials] = await Promise.all([
+      this.getTeacher(),
+      this.listActivities(),
+      this.listMaterials(),
+    ]);
+    return { teacher, assessments, applications: null, attempts: null, materials };
   },
 
   async listActivities(): Promise<Assessment[]> {
     if (isDemoMode) return demoApi.listAssessments();
     return assessmentListFrom(
-      await request(
-        configuredPath(
-          "VITE_LOUSA_API_ACTIVITIES_PATH",
-          env.VITE_LOUSA_API_ACTIVITIES_PATH,
-        ),
-      ),
+      await request(activitiesPath()),
     );
   },
 
@@ -574,13 +582,7 @@ export const teacherGateway = {
     isNew = false,
   ): Promise<Assessment> {
     if (isDemoMode) return demoApi.saveAssessment(activity);
-    const collection = configuredPath(
-      "VITE_LOUSA_API_ACTIVITIES_PATH",
-      env.VITE_LOUSA_API_ACTIVITIES_PATH,
-    );
-    const path = isNew
-      ? collection
-      : `${collection.replace(/\/+$/, "")}/${encodeURIComponent(activity.id)}`;
+    const path = isNew ? activitiesPath() : activityPath(activity.id);
     const response = await request(path, {
       method: isNew ? "POST" : "PUT",
       body: JSON.stringify(activity),
@@ -610,10 +612,7 @@ export const teacherGateway = {
 
   async archiveActivity(id: string): Promise<void> {
     if (isDemoMode) return demoApi.archiveAssessment(id);
-    throw new IntegrationError(
-      "CONTRACT_NOT_CONFIGURED",
-      "O arquivamento de atividades não está disponível no momento.",
-    );
+    await request(`${activityPath(id)}/archive`, { method: "PATCH" });
   },
 
   async generateActivityFromPrompt(

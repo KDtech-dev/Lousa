@@ -73,11 +73,11 @@ Atividades usam o envelope compatível com `teacherGateway.ts`: `id`, `title`, `
 
 ## Configuração do frontend
 
-Com frontend Vite local e backend em `http://localhost:8000`, configure no ambiente do frontend:
+Com o frontend Vite em `http://127.0.0.1:5173` e o backend em `http://127.0.0.1:8000`, configure no ambiente do frontend (os mesmos valores estão em `frontend/.env.example`). Use o mesmo host nos dois: com `localhost` de um lado e `127.0.0.1` do outro, a página não lê o cookie CSRF e o login falha.
 
 ```dotenv
 VITE_LOUSA_MODE=api
-VITE_LOUSA_API_BASE_URL=http://localhost:8000
+VITE_LOUSA_API_BASE_URL=http://127.0.0.1:8000
 VITE_LOUSA_API_LOGIN_PATH=/api/login
 VITE_LOUSA_API_CURRENT_USER_PATH=/api/user
 VITE_LOUSA_API_LOGOUT_PATH=/api/logout
@@ -85,4 +85,4 @@ VITE_LOUSA_API_ACTIVITIES_PATH=/api/activities
 VITE_LOUSA_API_CSRF_PATH=/sanctum/csrf-cookie
 ```
 
-O perfil e as atividades passam a ter endpoints compatíveis. O gateway ainda não integra turmas ou arquivamento. Dashboard, materiais, publicação/aplicações, alunos, tentativas, correção, resultados e geração por IA não estão implementados; nenhum fallback local/API simula essas capacidades no servidor.
+O perfil e as atividades passam a ter endpoints compatíveis. O gateway também usa a rota de arquivamento. Sem rota de dashboard, a tela inicial é montada com o perfil e as atividades e omite os indicadores que o servidor não fornece. O gateway ainda não integra turmas. Dashboard, materiais, publicação/aplicações, alunos, tentativas, correção, resultados e geração por IA não estão implementados; nenhum fallback local/API simula essas capacidades no servidor.

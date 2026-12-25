@@ -22,7 +22,7 @@
 
 ## Bloqueio de execução do ambiente
 
-O manifest Composer declara PHP `^8.3`, mas o lock atual seleciona Symfony 8.1.x, que requer PHP `>=8.4.1`. O runtime disponível é PHP 8.3.6. O lock não foi alterado; antes de testar, a equipe precisa escolher PHP compatível ou re-resolver as dependências para suportar PHP 8.3.
+O manifest Composer declara PHP `^8.3`, mas o lock atual seleciona Symfony 8.1.x, que requer PHP `>=8.4.1`. Com PHP 8.3.6, `composer install` falha por esse motivo. Com PHP 8.5.14, a instalação, a suíte do backend e o teste integrado de navegador passam sem alterar manifest nem lock. A equipe ainda precisa decidir se eleva o requisito declarado ou re-resolve as dependências para suportar PHP 8.3.
 
 ## Validar com a equipe
 
@@ -41,6 +41,6 @@ O manifest Composer declara PHP `^8.3`, mas o lock atual seleciona Symfony 8.1.x
 
 ## Integrações ainda não concluídas
 
-`teacherGateway.ts` já pode usar login, perfil, logout e operações básicas de atividades com os caminhos documentados em `api.md`, desde que o frontend configure o cookie CSRF e a origem/base URL. A sessão real entre processos frontend e backend ainda precisa de teste de navegador com os dois servidores ativos.
+`teacherGateway.ts` já pode usar login, perfil, logout e operações básicas de atividades com os caminhos documentados em `api.md`, desde que o frontend configure o cookie CSRF e a origem/base URL. `npm run test:integration`, em `frontend/`, testa a sessão real no navegador com os dois servidores ativos.
 
-Não há integração de dashboard, turmas, materiais, publicação, aplicações, tentativas, resultados, correção ou IA. A operação de arquivamento foi criada no backend, mas o gateway API ainda a declara indisponível. Esses contratos devem ser confirmados e implementados em etapas próprias, sem alegar integração completa.
+Não há integração de dashboard, turmas, materiais, publicação, aplicações, tentativas, resultados, correção ou IA. Esses contratos devem ser confirmados e implementados em etapas próprias, sem alegar integração completa.

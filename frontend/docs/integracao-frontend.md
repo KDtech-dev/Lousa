@@ -2,10 +2,10 @@
 
 ## Estado encontrado
 
-- O repositório contém o frontend React/TypeScript e um esqueleto Laravel em `backend/`. A única rota de API encontrada é `GET /api/user`, protegida por `auth:sanctum`; não há rotas de login/logout, dashboard, atividades, turmas, materiais ou geração por IA, nem controllers de domínio ou serviços relacionados.
+- O repositório contém o frontend React/TypeScript e o backend Laravel em `backend/`. O Laravel oferece login, perfil, logout, atividades e turmas; não há rotas de dashboard, materiais, publicação, resultados ou geração por IA.
 - A busca também não encontrou arquivo Mermaid (`.mmd` ou `.mermaid`) no repositório. Portanto, não foi possível validar a navegação contra o fluxo oficial. Até o diagrama ser adicionado, as rotas e os modelos descritos no `README.md` são a referência disponível.
 - O frontend inclui `demoApi` para persistência local em `localStorage`/IndexedDB. No uso normal ela começa vazia, não autentica contas reais, não chama IA nem grava no backend. A chave local de dados antigos não é apagada; o modo atual usa uma chave separada.
-- Os modelos de domínio disponíveis no frontend são `Teacher`, `Assessment`, `Question`, `Material`, `Application`, `Attempt` e `Answer`. O esqueleto Laravel ainda não contém essas entidades; não há serviço ou rota de turma/classe. A publicação existente no modo local cria aplicações a partir de avaliações e não oferece seleção de turmas.
+- Os modelos de domínio disponíveis no frontend são `Teacher`, `Assessment`, `Question`, `Material`, `Application`, `Attempt` e `Answer`. O Laravel persiste usuários, turmas, atividades e questões; o frontend ainda não usa as turmas. A publicação existente no modo local cria aplicações a partir de avaliações e não oferece seleção de turmas.
 
 ## Seleção do modo
 
@@ -19,7 +19,7 @@ No modo `api`, não há fallback para dados locais. Cada operação integrada ex
 
 ## Contratos provisórios para confirmação
 
-Nenhum dos caminhos abaixo é uma rota Laravel observada no repositório. São variáveis para conectar contratos que Kennedy/Gabriel confirmarem; permanecem vazias em `.env.example`.
+Login, perfil, logout e atividades (incluindo `PATCH /{id}/archive`) já existem no Laravel e estão preenchidos em `.env.example`; o contrato está em `backend/docs/api.md`. As demais linhas são variáveis para contratos que Kennedy/Gabriel confirmarem e permanecem vazias. Sem caminho de dashboard, a tela inicial usa o perfil e as atividades e omite os indicadores sem dados.
 
 | Operação | Configuração | Requisição provisória | Resposta provisória |
 | --- | --- | --- | --- |
@@ -32,9 +32,9 @@ Nenhum dos caminhos abaixo é uma rota Laravel observada no repositório. São v
 | Gerar por material | `VITE_LOUSA_API_GENERATE_MATERIAL_PATH` | `POST multipart/form-data` com `material`, `subject`, `questionCount` | `{ data: { activity } }`; o limite atual de 25 MB é provisório e deve ser alinhado ao Laravel. |
 | Listar materiais | `VITE_LOUSA_API_MATERIALS_PATH` | `GET` | Lista compatível com `Material`; é opcional para criar atividade. |
 
-As requisições de API incluem `credentials: "include"`, usando sessão por cookie como contrato provisório. O esqueleto Laravel protege `GET /api/user` com `auth:sanctum`, mas não define o fluxo de login/logout do frontend nem confirma middleware stateful, cookies ou CSRF. Também faltam estrutura de recursos de domínio, limites de upload, papel de usuário e payloads reais.
+As requisições de API incluem `credentials: "include"` e usam a sessão por cookie do Sanctum, com CSRF. Ainda faltam os recursos de materiais, publicação e resultados e os limites de upload.
 
-Rotas de duplicação/arquivamento, publicação/aplicações, classes/turmas, resultados e correção ainda não foram integradas no modo API. A duplicação e o arquivamento retornam erro explícito no serviço; áreas sem contrato são bloqueadas para não apresentar dados locais como dados do servidor.
+Rotas de duplicação, publicação/aplicações, classes/turmas, resultados e correção ainda não foram integradas no modo API. A duplicação retorna erro explícito no serviço; áreas sem contrato são bloqueadas para não apresentar dados locais como dados do servidor.
 
 ## Fluxos disponíveis
 
