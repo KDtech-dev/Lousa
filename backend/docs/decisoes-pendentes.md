@@ -10,6 +10,12 @@
 - Atividade começa como rascunho; atualização só é permitida em rascunho. Arquivamento é separado.
 - Questões básicas são salvas junto com atividade para suportar o contrato do editor, sem publicação, resposta, correção ou versão imutável.
 
+## Decidido por Diego em 25 e 26/12/2026
+
+- O aluno entra só com o código da atividade e o nome que digitar, sem conta. Respostas e nota ficam ligadas a esse nome.
+- Uma ou várias tentativas é uma escolha do professor ao publicar.
+- Nomes e respostas são guardados por um ano. A contagem a partir do fim da aplicação é uma suposição a confirmar.
+
 ## Provisório por segurança
 
 - Aluno só é matriculado por ação autenticada do professor proprietário, usando ID de conta já existente. Matrícula duplicada ativa é rejeitada; uma matrícula removida pode ser reativada.
@@ -28,13 +34,13 @@ O manifest Composer declara PHP `^8.3`, mas o lock atual seleciona Symfony 8.1.x
 
 - Como provisionar professores e alunos e se haverá cadastro, convite ou verificação de e-mail.
 - Papel único versus múltiplos papéis para uma mesma pessoa.
-- Identidade do aluno: conta obrigatória ou participação por código e identificação; consentimento e aprovação de matrícula.
+- Consentimento e aprovação de matrícula em turmas.
 - Co-docência, entrada/saída de turmas e política de exclusão/retensão de registros.
-- Publicação, turmas de destino, janelas, duração, tentativas e snapshot/versionamento imutável da avaliação.
+- Turmas de destino da publicação e prorrogação de prazo.
 - Tipos de questão, pontuação, rubricas, correção de abertas e momento de liberação de notas/feedback.
 - Limites, MIME, validação de conteúdo e retenção de materiais; usar storage privado ao implementar upload.
 - Provedor, limites por usuário, custos, fila, logs e retenção de prompt/PDF da geração por IA.
-- Política de privacidade e retenção para e-mail, nome, matrícula e respostas dos alunos.
+- Política de privacidade e revisão jurídica para uso por menores; retenção de e-mail e matrícula.
 - Verificação e recuperação de e-mail/senha, mailer e conteúdo das mensagens.
 - Domínios HTTPS de produção, origens frontend, domínio de cookie, `SameSite` e estado final do CORS/Sanctum.
 - Fornecimento/localização do Mermaid oficial do fluxo.
@@ -43,4 +49,4 @@ O manifest Composer declara PHP `^8.3`, mas o lock atual seleciona Symfony 8.1.x
 
 `teacherGateway.ts` já pode usar login, perfil, logout e operações básicas de atividades com os caminhos documentados em `api.md`, desde que o frontend configure o cookie CSRF e a origem/base URL. A sessão real entre processos frontend e backend ainda precisa de teste de navegador com os dois servidores ativos.
 
-Não há integração de dashboard, turmas, materiais, publicação, aplicações, tentativas, resultados, correção ou IA. A operação de arquivamento foi criada no backend, mas o gateway API ainda a declara indisponível. Esses contratos devem ser confirmados e implementados em etapas próprias, sem alegar integração completa.
+A publicação e a entrada do aluno existem no backend, mas o frontend ainda não as usa. Não há integração de dashboard, turmas, materiais, tentativas, resultados, correção ou IA. A operação de arquivamento foi criada no backend, mas o gateway API ainda a declara indisponível. Esses contratos devem ser confirmados e implementados em etapas próprias, sem alegar integração completa.

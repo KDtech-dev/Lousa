@@ -26,6 +26,9 @@ class AssessmentService
     public function updateDraft(Assessment $assessment, array $data): Assessment
     {
         return DB::transaction(function () use ($assessment, $data): Assessment {
+            // Publishing takes the same lock before copying the questions.
+            Assessment::query()->whereKey($assessment->getKey())->lockForUpdate()->firstOrFail();
+
             $assessment->fill($this->assessmentAttributes($data));
             $assessment->save();
 
