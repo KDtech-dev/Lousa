@@ -173,7 +173,10 @@ Instale as dependências:
 ```bash
 npm ci
 ```
-Configure o endereço da API conforme a estratégia de configuração adotada pelo projeto.
+Copie a configuração de exemplo, que já aponta para o servidor Laravel local:
+```bash
+cp .env.example .env.local
+```
 
 Inicie o servidor de desenvolvimento:
 ```bash
@@ -181,7 +184,7 @@ npm run dev
 ```
 O Vite exibirá o endereço local para acessar a aplicação no navegador, geralmente:
 ```bash
-http://localhost:5173
+http://127.0.0.1:5173
 ```
 ### 4. Executar os testes
 Para verificar os tipos TypeScript:
