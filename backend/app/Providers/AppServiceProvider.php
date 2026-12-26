@@ -3,7 +3,9 @@
 namespace App\Providers;
 
 use App\Models\Assessment;
+use App\Models\AssessmentApplication;
 use App\Models\Classroom;
+use App\Policies\AssessmentApplicationPolicy;
 use App\Policies\AssessmentPolicy;
 use App\Policies\ClassroomPolicy;
 use Illuminate\Cache\RateLimiting\Limit;
@@ -30,11 +32,15 @@ class AppServiceProvider extends ServiceProvider
     {
         Gate::policy(Classroom::class, ClassroomPolicy::class);
         Gate::policy(Assessment::class, AssessmentPolicy::class);
+        Gate::policy(AssessmentApplication::class, AssessmentApplicationPolicy::class);
 
         RateLimiter::for('login', function (Request $request): Limit {
             $email = Str::lower((string) $request->input('email'));
 
             return Limit::perMinute(5)->by($email.'|'.$request->ip());
         });
+
+        // Generous because a whole school usually shares one IP address.
+        RateLimiter::for('public', fn (Request $request): Limit => Limit::perMinute(600)->by($request->ip()));
     }
 }

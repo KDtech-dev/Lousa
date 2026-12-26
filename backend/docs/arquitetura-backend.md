@@ -40,6 +40,6 @@ Erros usam JSON: autenticação `401`, autorização por papel `403`, recurso in
 
 ## Decisões para etapas posteriores
 
-Avaliações publicadas devem apontar para uma versão imutável do conteúdo, incluindo questões e critérios, para preservar a prova entregue ao aluno se o rascunho original mudar. Essa etapa ainda não foi modelada.
+Cada `AssessmentApplication` guarda em `snapshot` uma cópia imutável da atividade, com questões e gabarito, para preservar a prova entregue ao aluno se o rascunho original mudar. `ApplicationService` publica e encerra; `AttemptService` inicia ou continua a tentativa do aluno. O token do aluno é guardado apenas como hash.
 
-Materiais ainda não são entidades persistidas. Quando implementados, PDFs devem ficar em armazenamento privado, com verificação de MIME e conteúdo, limite de tamanho, autorização por proprietário e política de retenção. Publicação, aplicação em turmas, tentativas, respostas, correção e resultados também permanecem fora do escopo atual.
+Materiais ainda não são entidades persistidas. Quando implementados, PDFs devem ficar em armazenamento privado, com verificação de MIME e conteúdo, limite de tamanho, autorização por proprietário e política de retenção. Aplicação em turmas, respostas, correção e resultados também permanecem fora do escopo atual.

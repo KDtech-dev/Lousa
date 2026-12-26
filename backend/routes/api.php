@@ -1,12 +1,19 @@
 <?php
 
+use App\Http\Controllers\Api\ApplicationController;
 use App\Http\Controllers\Api\AssessmentController;
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\ClassroomController;
 use App\Http\Controllers\Api\ClassroomEnrollmentController;
+use App\Http\Controllers\Api\PublicApplicationController;
 use Illuminate\Support\Facades\Route;
 
 Route::post('/login', [AuthController::class, 'login'])->middleware('throttle:login');
+
+Route::middleware('throttle:public')->prefix('public/applications/{code}')->group(function (): void {
+    Route::get('/', [PublicApplicationController::class, 'show']);
+    Route::post('/attempts', [PublicApplicationController::class, 'start']);
+});
 
 Route::middleware('auth:sanctum')->group(function (): void {
     Route::get('/user', [AuthController::class, 'user']);
@@ -24,4 +31,10 @@ Route::middleware('auth:sanctum')->group(function (): void {
     Route::get('/activities/{assessment}', [AssessmentController::class, 'show']);
     Route::put('/activities/{assessment}', [AssessmentController::class, 'update']);
     Route::patch('/activities/{assessment}/archive', [AssessmentController::class, 'archive']);
+
+    Route::get('/applications', [ApplicationController::class, 'index']);
+    Route::post('/applications', [ApplicationController::class, 'store']);
+    Route::get('/applications/{application}', [ApplicationController::class, 'show'])->whereNumber('application');
+    Route::patch('/applications/{application}/close', [ApplicationController::class, 'close'])
+        ->whereNumber('application');
 });
